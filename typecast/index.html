@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typecast word game</title>
+<meta name="claude:search" content="Typecast is a crossword tile game in the style of Scrabble, played on a 15 by 15 board. Take on one to three computer players, or watch four of them play each other. Each of the eight characters only plays words from their own theme, such as grime slang, science, literature, food, pirates, animals, sport or horror, and explains every word with a definition and an example. Bright yellow page, coloured tiles, cartoon portraits.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="setup">
+  <header class="top">
+    <h1>Typecast</h1>
+    <p>A word tile game where every rival can only play words from their own world, and has to explain each one.</p>
+  </header>
+  <div class="opts">
+    <fieldset class="seg" id="mode"><legend>Mode</legend>
+      <label><input type="radio" name="mode" id="mode-play" value="play" checked><span>Play against 1 to 3</span></label>
+      <label><input type="radio" name="mode" id="mode-watch" value="watch"><span>Watch 4 battle</span></label>
+    </fieldset>
+    <fieldset class="seg" id="level"><legend>Rivals play</legend>
+      <label><input type="radio" name="level" id="level-easy" value="easy"><span>Relaxed</span></label>
+      <label><input type="radio" name="level" id="level-hard" value="hard" checked><span>To win</span></label>
+    </fieldset>
+    <button id="shuffleCast" class="plain">Surprise me</button>
+  </div>
+  <div id="cast" role="group" aria-label="Choose your rivals"></div>
+  <div class="go"><p id="picked" aria-live="polite"></p><button id="resume" class="plain" hidden>Back to your game</button><button id="start" class="main" disabled>Loading words…</button></div>
+</main>
+
+<main id="game" hidden>
+  <div class="bar"><h1>Typecast</h1><span id="bagCount"></span>
+    <button id="pause" class="plain" hidden>Pause</button>
+    <button id="soundBtn" class="plain" aria-pressed="true">Sound on</button>
+    <button id="rulesBtn" class="plain">Rules</button>
+    <button id="quit" class="plain">New game</button></div>
+  <ol id="players"></ol>
+  <section id="table">
+    <div id="board" role="grid" aria-label="Board"></div>
+    <div id="mine">
+      <div id="rack" aria-label="Your tiles"></div>
+      <p id="msg" role="status"></p>
+      <div id="acts">
+        <button id="play" class="main">Play</button>
+        <button id="recall" class="plain">Recall</button>
+        <button id="mixup" class="plain">Shuffle</button>
+        <button id="hint" class="plain">Hint</button>
+        <button id="swap" class="plain">Swap</button>
+        <button id="pass" class="plain">Pass</button>
+      </div>
+    </div>
+  </section>
+  <section id="side">
+    <article id="card" aria-live="polite"></article>
+    <div class="logtop"><h2>Words so far</h2>
+      <label>Pace <select id="speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label></div>
+    <ol id="log"></ol>
+  </section>
+</main>
+
+<dialog id="blankBox"><h2>Choose a letter for the blank</h2><div id="letters"></div><button class="plain" data-close>Cancel</button></dialog>
+<dialog id="swapBox"><h2>Swap which tiles?</h2><p>Swapping uses up your turn.</p><div id="swapTiles"></div><div class="row"><button id="swapGo" class="main" disabled>Swap</button><button class="plain" data-close>Cancel</button></div></dialog>
+<dialog id="overBox"><h2 id="overTitle"></h2><ol id="ranks"></ol><p id="best"></p><div class="row"><button id="again" class="main">Play again</button><button id="recast" class="plain">Change rivals</button><button class="plain" data-close>Look at the board</button></div></dialog>
+<dialog id="wordsBox"><h2 id="wordsTitle"></h2><p id="wordsNote"></p><input id="find" type="search" placeholder="Find a word" aria-label="Find a word"><div id="wordList"></div><button class="plain" data-close>Close</button></dialog>
+<dialog id="rulesBox"><h2>How to play</h2>
+  <ul>
+    <li>Drag tiles to the board, or tap a tile and then a square. You can also click a square and type. Click it again to change direction.</li>
+    <li>The first word covers the star. After that, every word must join on to one already there.</li>
+    <li>Slang and names are allowed: anything on a rival's list, plus thousands of people and places.</li>
+    <li>Rivals only play words from their own theme. You can play anything.</li>
+    <li>2L and 3L multiply a letter. 2W and 3W multiply the word. Use all seven tiles for 50 extra points.</li>
+    <li>Blank tiles can be any letter and score nothing.</li>
+    <li>The game ends when the bag is empty and someone runs out of tiles, or when nobody can go. Leftover tiles count against you, and go to the player who finished.</li>
+  </ul><button class="main" data-close>Got it</button></dialog>
+
+<script src="themes.js"></script>
+<script src="engine.js"></script>
+<script src="portraits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
